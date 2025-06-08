@@ -8,10 +8,10 @@ export interface NavigationEntry {
 
 export interface GetNavigationPagesResponse {
   pageCollection: {
-    sys: {
-     id: string; 
-    }
     items: {
+      sys: {
+        id: string; 
+      }
       title: string;
       slug: string;
     }[];
