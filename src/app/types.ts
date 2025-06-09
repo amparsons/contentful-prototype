@@ -1,3 +1,4 @@
+import { Document } from '@contentful/rich-text-types';
 export interface NavigationEntry {
   sys: {
     id: string;
@@ -21,4 +22,37 @@ export interface GetNavigationPagesResponse {
 export interface HeaderProps {
   logo: string;
   navigationEntries: NavigationEntry[];
+}
+
+export interface Asset {
+  id: string;
+  url: string;
+  fileName: string;
+  description: string;
+  width?: number;
+  height?: number;
+}
+
+export interface PageBuilderBlock {
+  __typename: string;
+  bannerTitle?: string;
+  bannerText?: string;
+  bannerImage?: Asset[];
+  richTextEditor?: {
+    json: Document;
+  };
+}
+
+export interface PageItem {
+  title: string;
+  slug: string;
+  componentsCollection: {
+    items: PageBuilderBlock[];
+  };
+}
+
+export interface GetPageSingleResponse {
+  pageCollection: {
+    items: PageItem[];
+  };
 }

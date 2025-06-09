@@ -22,12 +22,12 @@
     position: sticky;
     top: 0;
     padding: 30px 0;
-    background: var(--black);
     z-index: 10;
 
     &__wrap {
         display: flex;
         width: calc(100% - 40px);
+        flex-wrap: wrap;
         max-width: vars.$wrapper-width;
         margin: 0 auto;
     }
@@ -49,11 +49,7 @@
 
     &__logoType {
         width: 17ch;
-        animation: typing 2s steps(17), blink .5s step-end infinite alternate;
         white-space: nowrap;
-        overflow: hidden;
-        border-right: 3px solid;
-        animation: typing 2s steps(17), blink .5s step-end infinite alternate;
     }
 
     &__menu {
@@ -95,10 +91,13 @@
         font-size: vars.rem(20px);
         padding: 20px 20px;
         transition: transform .4s;
-        border-top: 1px solid  var(--offBlack);
 
         @include vars.media('tablet') {
             padding: 11px 20px;
+        }
+
+        @media (prefers-color-scheme: light) {
+            color: var(--offBlack);
         }
 
         &:hover {

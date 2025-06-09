@@ -10,9 +10,12 @@ body {
 	margin: 0;
 	padding: 0;
 	color: var(--white);
-	background: var(--black);
 	font-family: var(--font-gilroy), sans-serif;
 	line-height: 150%;
+
+	@media (prefers-color-scheme: light) {
+		color: var(--black);
+	}
 }
 
 body {
