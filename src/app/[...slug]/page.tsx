@@ -1,12 +1,12 @@
 import Header from '@/app/components/header/header';
 import { fetchFromContentful } from "@/app/libs/fetchData";
-import { GetNavigationPagesResponse } from "@/app/types";
+import { GetNavigationPagesResponse, GetPageSingleResponse } from "@/app/types";
 import '@/app/styles/global-variables.scss';
 import '@/app/styles/styles.scss';
 
 const GET_NAVIGATION = `
   query {
-    pageCollection {
+    pageCollection(where: { slug_not: "home" }) {
       items {
         sys {
           id
@@ -15,18 +15,53 @@ const GET_NAVIGATION = `
         slug
       }
     }
+  }clear
+`;
+
+const GET_PAGE_BY_SLUG = `
+  query GetPageBySlug($slug: String!) {
+    pageCollection(where: { slug: $slug }, limit: 1) {
+      items {
+        title
+        slug
+        componentsCollection {
+          items {
+            __typename
+
+            ... on HeroBanner {
+              bannerImage {
+                fileName
+                description
+                url
+              }
+              bannerTitle
+              bannerText
+            }
+
+            ... on ContentTypeRichText {
+              richTextEditor {
+                json
+              }
+            }
+          }
+        }
+      }
+    }
   }
 `;
 
-export default async function Home() {
+export default async function Page({ params }: { params: { slug?: string[] } }) {
+  const slug = params?.slug?.join('/') ?? 'home';
 
   const navigationData = await fetchFromContentful<GetNavigationPagesResponse>(GET_NAVIGATION);
+  const { pageCollection } = await fetchFromContentful<GetPageSingleResponse>(GET_PAGE_BY_SLUG, { slug });
+  const component = pageCollection?.items?.[0] ?? null;
 
   return (
     <>
       <main>
-        <Header logo="Annemarie Parsons" navigationEntries={navigationData.pageCollection.items ?? []}></Header>
-        fdgfg
+        <Header logo="Company name" navigationEntries={navigationData.pageCollection.items ?? []}></Header>
+        fdgfgdff
       </main>
     </>
   );

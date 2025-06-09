@@ -1,33 +1,6 @@
-import Header from '@/app/components/header/header';
-import { fetchFromContentful } from "@/app/libs/fetchData";
-import { GetNavigationPagesResponse } from "@/app/types";
-import '@/app/styles/global-variables.scss';
-import '@/app/styles/styles.scss';
+import Page from '@/app/[...slug]/page';
 
-const GET_NAVIGATION = `
-  query {
-    pageCollection {
-      items {
-        sys {
-          id
-        }
-        title
-        slug
-      }
-    }
-  }
-`;
-
-export default async function Home() {
-
-  const navigationData = await fetchFromContentful<GetNavigationPagesResponse>(GET_NAVIGATION);
-
-  return (
-    <>
-      <main>
-        <Header logo="Annemarie Parsons" navigationEntries={navigationData.pageCollection.items ?? []}></Header>
-        fdgfg
-      </main>
-    </>
-  );
+export default function HomePage() {
+  // You can simulate slug = 'home' to stop repeating call in page.tsx as we have in src/app/[...slug]/page.tsx
+  return <Page params={{ slug: ['home'] }} />;
 }
