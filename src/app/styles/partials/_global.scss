@@ -12,6 +12,7 @@ body {
 	color: var(--white);
 	font-family: var(--font-gilroy), sans-serif;
 	line-height: 150%;
+	scroll-behavior: smooth;;
 
 	@media (prefers-color-scheme: light) {
 		color: var(--black);
@@ -19,8 +20,10 @@ body {
 }
 
 body {
-  display: flex;
-  flex-direction: column;
+	display: grid;
+	grid-template-columns: auto 0px;
+//   display: flex;
+//   flex-direction: column;
   min-height: 100vh;
 }
 
@@ -31,4 +34,12 @@ main {
 .responsive-img {
 	width: 100%;
 	height: auto;
+}
+
+.back-to-top {
+	place-self: end;
+	position: sticky;
+	bottom: 20px;
+	margin-right: 20px;
+	margin-top: 100vh;
 }

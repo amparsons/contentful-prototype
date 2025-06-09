@@ -58,13 +58,27 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
 
   const navigationData = await fetchFromContentful<GetNavigationPagesResponse>(GET_NAVIGATION);
   const { pageCollection } = await fetchFromContentful<GetPageSingleResponse>(GET_PAGE_BY_SLUG, { slug });
-  const component = pageCollection?.items?.[0] ?? null;
+  const page = pageCollection?.items?.[0] ?? null;
+  const components = page?.componentsCollection?.items ?? [];
+
+  console.log(page);
+  console.log(components);
 
   return (
     <>
       <main>
         <Header logo="Company name" navigationEntries={navigationData.pageCollection.items ?? []}></Header>
         fdgfgdff
+
+        {components.map((component, index) => {
+          switch (component.__typename) {
+            case 'HeroBanner':
+              return (
+                  <div key={index}>dfgfd</div>
+              );
+          }
+        })}
+
       </main>
     </>
   );
