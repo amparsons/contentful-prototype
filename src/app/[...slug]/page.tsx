@@ -15,7 +15,7 @@ const GET_NAVIGATION = `
         slug
       }
     }
-  }clear
+  }
 `;
 
 const GET_PAGE_BY_SLUG = `
@@ -50,8 +50,11 @@ const GET_PAGE_BY_SLUG = `
   }
 `;
 
-export default async function Page({ params }: { params: { slug?: string[] } }) {
-  const slug = params?.slug?.join('/') ?? 'home';
+export default async function Page({ params }: { params: Promise<{ slug?: string[] }> }) {
+  
+  const resolvedParams = await params;
+  const slug = resolvedParams?.slug?.join('/') ?? 'home';
+  console.log('Slug:', slug);
 
   const navigationData = await fetchFromContentful<GetNavigationPagesResponse>(GET_NAVIGATION);
   const { pageCollection } = await fetchFromContentful<GetPageSingleResponse>(GET_PAGE_BY_SLUG, { slug });
