@@ -56,3 +56,9 @@ export interface GetPageSingleResponse {
     items: PageItem[];
   };
 }
+
+export interface HeroBannerProps {
+  title: string;
+  text: string;
+  image: Asset;
+}

@@ -1,4 +1,5 @@
 import Header from '@/app/components/header/header';
+import HeroBanner from '@/app/components/heroBanner/heroBanner';
 import { fetchFromContentful } from "@/app/libs/fetchData";
 import { GetNavigationPagesResponse, GetPageSingleResponse } from "@/app/types";
 import '@/app/styles/global-variables.scss';
@@ -74,7 +75,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
           switch (component.__typename) {
             case 'HeroBanner':
               return (
-                  <div key={index}>dfgfd</div>
+                  <HeroBanner key={index} title={component.bannerTitle || ''} text={component.bannerText || ''} image={component?.bannerImage ?? []} />
               );
           }
         })}
