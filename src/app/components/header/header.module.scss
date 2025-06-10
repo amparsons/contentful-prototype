@@ -35,7 +35,7 @@
     &__logo {
         display: flex;
 	    align-items: center;
-        color: var(--pink);
+        color: var(--black);
         font-size: vars.rem(24px);
         font-weight: 700;
 
@@ -88,7 +88,7 @@
 
     &__link {
         display: block;
-        font-size: vars.rem(20px);
+        font-size: vars.rem(18px);
         padding: 20px 20px;
         transition: transform .4s;
 

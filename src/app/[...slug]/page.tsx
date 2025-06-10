@@ -69,8 +69,7 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
     <>
       <main>
         <Header logo="Company name" navigationEntries={navigationData.pageCollection.items ?? []}></Header>
-        fdgfgdff
-
+        
         {components.map((component, index) => {
           switch (component.__typename) {
             case 'HeroBanner':
@@ -79,6 +78,10 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
               );
           }
         })}
+
+        <div className="u-wrapper">
+          <p>A headless CMS is a content management system that separates the presentation layer (where content is presented) from the backend (where content is managed). A headless CMS allows you to manage content in one place and be able to deploy that content on any digital channel you choose. Separating the frontend from the backend unlocks your content, making it easier for marketers to manage content independently, and for developers to build faster, automate changes, and manage digital at scale.</p>
+        </div>
 
       </main>
     </>

@@ -1,3 +1,54 @@
+@use '../../styles/partials/variables' as vars;
+@use '../../styles/partials/clamp' as clamp;
+
 .heroBanner {
-    background: #f00;
+    position: relative;
+
+    &__image {
+        border-radius: 25px;
+        min-height: 400px;
+        object-fit: cover;
+
+        @include vars.media('tablet') {
+            min-height: auto;
+        }
+    }
+
+    &__content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 80%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+
+        @include vars.media('tablet') {
+            width: 90%;
+        }
+    }
+
+    &__title {
+        color: var(--white);
+        @include clamp.clamp-two-breakpoints(font-size, 35px, 60px, 400px, 1024px);
+        line-height: 1.2;
+        filter: drop-shadow(.02em .02em var(--black));
+        margin-bottom: 10px;
+
+        @include vars.media('tablet') {
+            line-height: 1.5;
+        }
+    }
+
+    &__text {
+        display: inline-block; 
+        color: var(--white);
+        @include clamp.clamp-two-breakpoints(font-size, 18px, 25px, 400px, 1024px);
+        background-color: rgba(0, 0, 0, 0.5);
+        padding: 5px 6px;
+        border-radius: 4px;
+
+        @include vars.media('tablet') {
+            padding: 8px 10px;
+        }
+    }
 }
