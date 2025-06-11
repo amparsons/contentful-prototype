@@ -1,9 +1,12 @@
 import Header from '@/app/components/header/header';
 import HeroBanner from '@/app/components/heroBanner/heroBanner';
+import RichText from '@/app/components/richText/richText';
 import { fetchFromContentful } from "@/app/libs/fetchData";
 import { GetNavigationPagesResponse, GetPageSingleResponse } from "@/app/types";
 import '@/app/styles/global-variables.scss';
 import '@/app/styles/styles.scss';
+
+export const revalidate = 60;
 
 const GET_NAVIGATION = `
   query {
@@ -76,12 +79,16 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
               return (
                   <HeroBanner key={index} title={component.bannerTitle || ''} text={component.bannerText || ''} image={component?.bannerImage ?? []} />
               );
+            case 'ContentTypeRichText':
+              return (
+                  <RichText key={index} text={component.richTextEditor?.json} />
+              );
           }
         })}
 
-        <div className="u-wrapper">
+        {/* <div className="u-wrapper">
           <p>A headless CMS is a content management system that separates the presentation layer (where content is presented) from the backend (where content is managed). A headless CMS allows you to manage content in one place and be able to deploy that content on any digital channel you choose. Separating the frontend from the backend unlocks your content, making it easier for marketers to manage content independently, and for developers to build faster, automate changes, and manage digital at scale.</p>
-        </div>
+        </div> */}
 
       </main>
     </>

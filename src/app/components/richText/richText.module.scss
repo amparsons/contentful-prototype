@@ -1,0 +1,9 @@
+@use '../../styles/partials/variables' as vars;
+@use '../../styles/partials/clamp' as clamp;
+
+.richText {
+    text-align: center;
+    margin: vars.$margin 0;
+    @include clamp.clamp-two-breakpoints(font-size, 20px, 30px, 400px, 1024px);
+    line-height: 1.5;
+}

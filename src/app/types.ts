@@ -62,3 +62,7 @@ export interface HeroBannerProps {
   text: string;
   image: Asset;
 }
+
+export interface RichTextProps {
+  text?: Document;
+}

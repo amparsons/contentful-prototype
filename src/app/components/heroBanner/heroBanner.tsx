@@ -1,6 +1,4 @@
 import Image from 'next/image';
-import { documentToReactComponents } from '@contentful/rich-text-react-renderer';
-import { BLOCKS } from '@contentful/rich-text-types';
 import heroBanner from "./heroBanner.module.scss";
 import type { HeroBannerProps } from "../../types";
 
