@@ -50,12 +50,24 @@ const GET_PAGE_BY_SLUG = `
             }
 
             ... on Carousel {
-              slideCollection {
+              slideCollection(limit: 12) {
                 ... on CarouselSlideCollection {
                   items {
                     ... on Post {
                       title
                       slug
+                      coverImage {
+                        url
+                        fileName
+                        description
+                        width
+                        height
+                      }
+                      excerpt
+                      date
+                      author {
+                        name
+                      }
                     }
                   }
                 }
@@ -79,7 +91,6 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   const page = pageCollection?.items?.[0] ?? null;
   const components = page?.componentsCollection?.items ?? [];
 
-  console.log(page);
   console.log(components);
 
   return (
@@ -90,8 +101,10 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
         {components.map((component, index) => {
           switch (component.__typename) {
             case 'HeroBanner':
+              if (!component.bannerImage) return null;
+              console.log('HeroBanner image data:', component.bannerImage);
               return (
-                  <HeroBanner key={index} title={component.bannerTitle || ''} text={component.bannerText || ''} image={component?.bannerImage ?? []} />
+                  <HeroBanner key={index} title={component.bannerTitle || ''} text={component.bannerText || ''} image={component.bannerImage} />
               );
             case 'ContentTypeRichText':
               return (

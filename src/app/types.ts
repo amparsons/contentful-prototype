@@ -37,7 +37,7 @@ export interface PageBuilderBlock {
   __typename: string;
   bannerTitle?: string;
   bannerText?: string;
-  bannerImage?: Asset[];
+  bannerImage?: Asset;
   richTextEditor?: {
     json: Document;
   };
@@ -45,6 +45,12 @@ export interface PageBuilderBlock {
     items?: {
       title?: string;
       slug?: string;
+      coverImage?: Asset;
+      excerpt?: string;
+      date?: string;
+      author?: {
+        name: string;
+      }
     }[];
   };
 }
@@ -76,8 +82,25 @@ export interface RichTextProps {
 export interface Slide {
   title?: string;
   slug?: string;
+  coverImage?: Asset;
+  excerpt?: string;
+  date?: string;
+  author?: {
+    name: string;
+  }
 }
 
 export interface CarouselProps {
   slides: Slide[];
+}
+
+export interface CardProps {
+  title?: string;
+  slug: string;
+  coverImage?: Asset;
+  excerpt?: string;
+  date?: string;
+  author?: {
+    name: string;
+  };
 }

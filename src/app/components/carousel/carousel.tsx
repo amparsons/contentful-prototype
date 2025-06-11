@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Card from '@/app/components/card/card';
 import carousel from "./carousel.module.scss";
 import type { CarouselProps } from "../../types";
 
@@ -10,13 +10,12 @@ export default function Carousel({ slides }: CarouselProps) {
         <div className="u-wrapper">
             {slides.map((slide, index) => {
            
-            return (
-              <div key={slide.slug || index} className={carousel.carousel__slide}>
-               
-                <h3>{slide.title}</h3>
-              </div>
-            );
-             })}
+                return (
+                <div key={slide.slug || index} className={carousel.carousel__slide}>
+                    <Card key={index} title={slide.title ?? ''} slug={slide.slug ?? ''} coverImage={slide.coverImage} excerpt={slide.excerpt ?? ''} author={slide.author}  />
+                </div>
+                );
+            })}
         </div>
       </section>
     );
