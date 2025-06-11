@@ -41,6 +41,12 @@ export interface PageBuilderBlock {
   richTextEditor?: {
     json: Document;
   };
+  slideCollection?: {
+    items?: {
+      title?: string;
+      slug?: string;
+    }[];
+  };
 }
 
 export interface PageItem {
@@ -65,4 +71,13 @@ export interface HeroBannerProps {
 
 export interface RichTextProps {
   text?: Document;
+}
+
+export interface Slide {
+  title?: string;
+  slug?: string;
+}
+
+export interface CarouselProps {
+  slides: Slide[];
 }
