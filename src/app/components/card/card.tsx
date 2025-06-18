@@ -10,13 +10,15 @@ export default function Card({ title, slug, coverImage, excerpt, author }: CardP
       <article className={card.card}>
         {coverImage &&
             <Link href={slug} className={card.card__link}>
-              <Image
-                  src={coverImage?.url || ''}
-                  width={1280}
-                  height={717}
-                  alt={coverImage?.description || coverImage?.fileName || 'Image'}
-                  className={`${card.card__image} responsive-img`}
-              />
+              <div className={card.card__imageWrap}>
+                <Image
+                    src={coverImage?.url || ''}
+                    width={1280}
+                    height={717}
+                    alt={coverImage?.description || coverImage?.fileName || 'Image'}
+                    className={`${card.card__image} responsive-img`}
+                />
+              </div>
             </Link>
         }
         {title &&
