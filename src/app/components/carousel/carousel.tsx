@@ -1,23 +1,45 @@
+'use client';
+
 import Card from '@/app/components/card/card';
 import carousel from "./carousel.module.scss";
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination } from 'swiper/modules';
+import 'swiper/css';
 import type { CarouselProps } from "../../types";
 
 export default function Carousel({ slides }: CarouselProps) {
   
   try {
     return (
-      <section className={carousel.carousel}>
+      <>
         <div className="u-wrapper">
-            {slides.map((slide, index) => {
-           
-                return (
-                <div key={slide.slug || index} className={carousel.carousel__slide}>
-                    <Card key={index} title={slide.title ?? ''} slug={slide.slug ?? ''} coverImage={slide.coverImage} excerpt={slide.excerpt ?? ''} author={slide.author}  />
-                </div>
-                );
-            })}
+          <div className={carousel.carousel}>
+            <Swiper
+                slidesPerView={4.5}
+                spaceBetween={30}
+                loop={true}
+                grabCursor={true}
+                pagination={{ clickable: true }}
+                navigation
+                modules={[Pagination, Navigation]}
+                className={carousel.carousel__slider}
+                
+              >
+                {slides.map((slide, index) => (
+                  <SwiperSlide key={`${slide.slug ?? 'slide'}-${index}`} className={carousel.carousel__slide}>
+                    <Card
+                      title={slide.title ?? ''}
+                      slug={slide.slug ?? ''}
+                      coverImage={slide.coverImage}
+                      excerpt={slide.excerpt ?? ''}
+                      author={slide.author}
+                    />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
+          </div>
         </div>
-      </section>
+      </>
     );
   } catch (error) {
     console.error("Error fetching data:", error);
