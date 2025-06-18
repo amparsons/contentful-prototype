@@ -1,4 +1,11 @@
+@use '../../styles/partials/variables' as vars;
+@use '../../styles/partials/clamp' as clamp;
+
 .carousel {
-    width: calc(100vw - ((100vw - 1400px) / 2));
-    margin: 60px;
+    width: 100vw;
+    
+    @include vars.media('large') {
+        width: calc(100vw - ((100vw - 1400px) / 2));
+        margin: 60px;
+    }
 }

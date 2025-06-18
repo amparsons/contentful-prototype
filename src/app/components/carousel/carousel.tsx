@@ -15,7 +15,6 @@ export default function Carousel({ slides }: CarouselProps) {
         <div className="u-wrapper">
           <div className={carousel.carousel}>
             <Swiper
-                slidesPerView={4.5}
                 spaceBetween={30}
                 loop={true}
                 grabCursor={true}
@@ -23,6 +22,23 @@ export default function Carousel({ slides }: CarouselProps) {
                 navigation
                 modules={[Pagination, Navigation]}
                 className={carousel.carousel__slider}
+                breakpoints={{
+                  0: {
+                    slidesPerView: 1.5, // small screens
+                  },
+                  480: {
+                    slidesPerView: 1.5,
+                  },
+                  768: {
+                    slidesPerView: 2.5,
+                  },
+                  1024: {
+                    slidesPerView: 3.5,
+                  },
+                  1280: {
+                    slidesPerView: 4.5,
+                  },
+                }}
                 
               >
                 {slides.map((slide, index) => (
