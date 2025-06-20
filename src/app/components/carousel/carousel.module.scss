@@ -2,10 +2,29 @@
 @use '../../styles/partials/clamp' as clamp;
 
 .carousel {
+    display: flex;
     width: 100vw;
     
     @include vars.media('large') {
         width: calc(100vw - ((100vw - 1400px) / 2));
-        margin: 60px 0;
+        margin: 30px 0 60px 0;
+    }
+
+    &__wrap {
+        position: relative;
+        width: 100%;       // ✅ Essential
+        height: auto;      // or set specific height if needed
+        overflow: visible;
+    }
+
+    &__iconLeft,
+    &__iconRight {
+        @include clamp.clamp-two-breakpoints(font-size, 40px, 70px, 400px, 1024px);
+        margin-bottom: 20px;
+        cursor: pointer;
+    }
+
+    &__iconLeft {
+        margin-right: 20px;
     }
 }

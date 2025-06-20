@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from 'next/font/local';
+import 'material-design-iconic-font/dist/css/material-design-iconic-font.min.css';
 import "./globals.css";
 
 // inject custom font during SSR to avoid layout shift
