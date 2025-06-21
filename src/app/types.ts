@@ -24,6 +24,11 @@ export interface HeaderProps {
   navigationEntries: NavigationEntry[];
 }
 
+export interface FooterProps {
+  logo: string;
+  navigationEntries: NavigationEntry[];
+}
+
 export interface Asset {
   id: string;
   url: string;
@@ -41,6 +46,7 @@ export interface PageBuilderBlock {
   richTextEditor?: {
     json: Document;
   };
+  leftAlign: boolean;
   slideCollection?: {
     items?: {
       title?: string;
@@ -53,6 +59,11 @@ export interface PageBuilderBlock {
       }
     }[];
   };
+  centreText: boolean;
+  title?: string;
+  backgroundColour?: string;
+  backgroundImage?: Asset;
+  textColour?: string;
 }
 
 export interface PageItem {
@@ -91,6 +102,7 @@ export interface Slide {
 }
 
 export interface CarouselProps {
+  alignLeft?: boolean;
   slides: Slide[];
 }
 
@@ -103,4 +115,16 @@ export interface CardProps {
   author?: {
     name: string;
   };
+}
+
+export interface PromoProps {
+  title?: string;
+  text?: Document;
+  richTextEditor?: {
+    json: Document;
+  };
+  backgroundColour?: string;
+  backgroundImage?: Asset;
+  textColour?: string;
+  centre?: boolean;
 }

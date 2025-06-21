@@ -2,6 +2,7 @@
 @use '../../styles/partials/clamp' as clamp;
 
 .carousel {
+    $self: &;
     display: flex;
     width: 100vw;
     
@@ -12,8 +13,8 @@
 
     &__wrap {
         position: relative;
-        width: 100%;       // ✅ Essential
-        height: auto;      // or set specific height if needed
+        width: 100%;
+        height: auto;
         overflow: visible;
     }
 
@@ -26,5 +27,18 @@
 
     &__iconLeft {
         margin-right: 20px;
+    }
+
+    &--left-align {
+        text-align: right;
+
+        @include vars.media('large') {
+            margin-left: calc((100vw - 1400px) / -2);
+        }
+
+        #{$self}__slider {
+            direction: rtl;
+        }
+
     }
 }

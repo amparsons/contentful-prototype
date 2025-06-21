@@ -2,6 +2,8 @@ import Header from '@/app/components/header/header';
 import HeroBanner from '@/app/components/heroBanner/heroBanner';
 import Carousel from '@/app/components/carousel/carousel';
 import RichText from '@/app/components/richText/richText';
+import Promo from '@/app/components/promo/promo';
+import Footer from '@/app/components/footer/footer';
 import { fetchFromContentful } from "@/app/libs/fetchData";
 import { GetNavigationPagesResponse, GetPageSingleResponse } from "@/app/types";
 import '@/app/styles/global-variables.scss';
@@ -32,25 +34,27 @@ const GET_PAGE_BY_SLUG = `
         componentsCollection {
           items {
             __typename
-
             ... on HeroBanner {
               bannerImage {
+                url
                 fileName
                 description
-                url
+                width
+                height
               }
               bannerTitle
               bannerText
             }
-
-            ... on ContentTypeRichText {
+            
+            ... on ContentTypeRichText{
               richTextEditor {
                 json
               }
             }
-
+            
             ... on Carousel {
-              slideCollection(limit: 12) {
+              leftAlign
+              slideCollection(limit: 6) {
                 ... on CarouselSlideCollection {
                   items {
                     ... on Post {
@@ -72,6 +76,26 @@ const GET_PAGE_BY_SLUG = `
                   }
                 }
               }
+            }
+            
+            ... on Promo {
+              centreText
+              title
+              richTextEditor {
+                json
+              }
+              backgroundColour
+              backgroundImage {
+                contentType
+                description
+                fileName
+                height
+                size
+                title
+                url
+                width
+              }
+              textColour
             }
           }
         }
@@ -112,10 +136,16 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
               );
             case 'Carousel':
               return (
-                  <Carousel key={index} slides={component.slideCollection?.items ?? []} />
+                  <Carousel key={index} alignLeft={component.leftAlign}  slides={component.slideCollection?.items ?? []} />
+              );
+            case 'Promo':
+              return (
+                  <Promo key={index} centre={component.centreText} title={component.title || ''} text={component.richTextEditor?.json} backgroundColour={component.backgroundColour || ''} backgroundImage={component.backgroundImage} textColour={component.textColour} />
               );
           }
         })}
+
+        <Footer logo="Company name" navigationEntries={navigationData.pageCollection.items ?? []}></Footer>
 
       </main>
     </>

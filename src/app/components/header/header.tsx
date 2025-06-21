@@ -20,7 +20,6 @@ export default function Header({logo, navigationEntries}: HeaderProps) {
                 </Link>
               </li>
             ))}
-
           </ul>
         </div>
       </header>

@@ -8,7 +8,7 @@ import { Navigation, Pagination } from 'swiper/modules';
 import 'swiper/css';
 import type { CarouselProps } from "../../types";
 
-export default function Carousel({ slides }: CarouselProps) {
+export default function Carousel({ alignLeft, slides }: CarouselProps) {
   const prevRef = useRef<HTMLDivElement>(null);
   const nextRef = useRef<HTMLDivElement>(null);
   
@@ -16,7 +16,7 @@ export default function Carousel({ slides }: CarouselProps) {
     return (
       <>
         <div className="u-wrapper">
-          <div className={carousel.carousel}>
+          <div className={`${carousel.carousel} ${alignLeft ? carousel['carousel--left-align'] : ''}`}>
             <div className={carousel.carousel__wrap}>
               <i ref={prevRef} className={`zmdi zmdi-arrow-left ${carousel.carousel__iconLeft}`}></i>
               <i ref={nextRef} className={`zmdi zmdi-arrow-right ${carousel.carousel__iconRight}`}></i>
@@ -32,29 +32,34 @@ export default function Carousel({ slides }: CarouselProps) {
                     nextEl: nextRef.current,
                   }}
                   onInit={(swiper) => {
-                    // Assign navigation elements manually after refs are ready
-                    if (swiper.params.navigation) {
+                    if (swiper.params.navigation && typeof swiper.params.navigation !== 'boolean') {
                       swiper.params.navigation.prevEl = prevRef.current;
                       swiper.params.navigation.nextEl = nextRef.current;
                       swiper.navigation.init();
                       swiper.navigation.update();
                     }
                   }}
+                  
                   breakpoints={{
                     0: {
                       slidesPerView: 1.5, // small screens
+                      ...(alignLeft ? { initialSlide: 0, centeredSlides: false } : {}),
                     },
                     480: {
                       slidesPerView: 1.5,
+                      ...(alignLeft ? { initialSlide: 0, centeredSlides: false } : {}),
                     },
                     768: {
                       slidesPerView: 2.5,
+                      ...(alignLeft ? { initialSlide: 0, centeredSlides: false } : {}),
                     },
                     1024: {
                       slidesPerView: 3.5,
+                      ...(alignLeft ? { initialSlide: 0, centeredSlides: false } : {}),
                     },
                     1280: {
                       slidesPerView: 4.5,
+                      ...(alignLeft ? { initialSlide: 0, centeredSlides: false } : {}),
                     },
                   }}
                   
