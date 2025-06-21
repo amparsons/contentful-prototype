@@ -1,7 +1,7 @@
 
 @use '../partials/variables' as vars; 
 
-.wrapper {
+.u-wrapper {
 	width: calc(100% - 40px);
 	max-width: vars.$wrapper-width;
 	padding-left: 0;

@@ -6,7 +6,7 @@ export default function Header({logo, navigationEntries}: HeaderProps) {
   try {
   
     return (
-      <header className={header.header} role="banner">
+      <header className={header.header}>
         <div className={header.header__wrap}>
           <Link href="/" className={header.header__logo}>
             <div className={header.header__logoType}>{logo}</div>
@@ -20,7 +20,6 @@ export default function Header({logo, navigationEntries}: HeaderProps) {
                 </Link>
               </li>
             ))}
-
           </ul>
         </div>
       </header>

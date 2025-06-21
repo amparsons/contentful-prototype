@@ -1,0 +1,29 @@
+@use '../../styles/partials/variables' as vars;
+@use '../../styles/partials/clamp' as clamp;
+
+.promo {
+    display: flex;
+	flex-direction: column;
+	justify-content: center;
+    width: 100%;
+    padding: 80px 0;
+    min-height: 500px;
+    text-align: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-position: bottom center;
+
+    &__title {
+        @include clamp.clamp-two-breakpoints(font-size, 20px, 30px, 400px, 1024px);
+    }
+
+    &__content {
+       @include clamp.clamp-two-breakpoints(font-size, 16px, 20px, 400px, 1024px);
+       line-height: 150%;
+    }
+
+    &--left-align {
+        text-align: left;
+    }
+}

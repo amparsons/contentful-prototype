@@ -10,14 +10,20 @@ body {
 	margin: 0;
 	padding: 0;
 	color: var(--white);
-	background: var(--black);
 	font-family: var(--font-gilroy), sans-serif;
-	line-height: 150%;
+	line-height: 1.5;
+	scroll-behavior: smooth;;
+
+	@media (prefers-color-scheme: light) {
+		color: var(--black);
+	}
 }
 
 body {
-  display: flex;
-  flex-direction: column;
+	display: grid;
+	grid-template-columns: auto 0px;
+//   display: flex;
+//   flex-direction: column;
   min-height: 100vh;
 }
 
@@ -27,5 +33,24 @@ main {
 
 .responsive-img {
 	width: 100%;
+	height: auto;
+}
+
+.back-to-top {
+	place-self: end;
+	position: sticky;
+	bottom: 20px;
+	margin-right: 20px;
+	margin-top: 100vh;
+}
+
+.swiper-wrapper {
+	display: flex;
+	align-items: stretch;
+}
+
+.swiper-slide {
+	display: flex;
+	flex-direction: column;
 	height: auto;
 }

@@ -1,0 +1,25 @@
+@use 'sass:math';
+@use 'sass:meta';
+
+@mixin clamp-two-breakpoints(
+  $property,
+  $min-size,
+  $max-size,
+  $min-vw,
+  $max-vw
+) {
+  $min-size-num: if(meta.type-of($min-size) == 'number', math.div($min-size, 1px), $min-size);
+  $max-size-num: if(meta.type-of($max-size) == 'number', math.div($max-size, 1px), $max-size);
+
+  $min-vw-num: math.div($min-vw, 1px);
+  $max-vw-num: math.div($max-vw, 1px);
+
+  $slope: math.div(($max-size-num - $min-size-num) * 100, ($max-vw-num - $min-vw-num));
+  $intercept: $min-size-num - math.div($slope * $min-vw-num, 100);
+
+  #{$property}: clamp(
+    #{$min-size-num}px,
+    calc(#{$intercept}px + #{$slope}vw),
+    #{$max-size-num}px
+  );
+}

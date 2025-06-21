@@ -1,0 +1,47 @@
+@use '../../styles/partials/variables' as vars; 
+
+.footer {
+    color: var(--white);
+    padding: 40px 0;
+    background: var(--black);
+
+    &__wrap {
+        display: flex;
+        width: calc(100% - 40px);
+        flex-wrap: wrap;
+        max-width: vars.$wrapper-width;
+        margin: 0 auto;
+    }
+
+    &__logo {
+        display: flex;
+        align-items: center;
+        color: var(--white);
+        font-size: vars.rem(24px);
+        font-weight: 700;
+
+        display: grid;
+        place-items: center;
+
+        &:hover {
+            font-style: italic;
+        }
+    }
+
+    &__menu {
+        display: flex;
+	    align-items: center;
+        margin-left: auto;
+        list-style-type: none;
+
+        @include vars.media('tablet', max) {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            background: var(--black);
+        }
+    }
+}
