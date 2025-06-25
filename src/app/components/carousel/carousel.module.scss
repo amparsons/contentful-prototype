@@ -5,10 +5,11 @@
     $self: &;
     display: flex;
     width: 100vw;
+    margin: 30px 0 60px 0;
     
-    @include vars.media('large') {
-        width: calc(100vw - ((100vw - 1400px) / 2));
-        margin: 30px 0 60px 0;
+    @include vars.media('desktop') {
+        width: calc(100vw - ((100vw - vars.$wrapper-width) / 2));
+        
     }
 
     &__wrap {
@@ -31,9 +32,10 @@
 
     &--left-align {
         text-align: right;
+        transform: translateX(-2.5rem);
 
-        @include vars.media('large') {
-            margin-left: calc((100vw - 1400px) / -2);
+        @include vars.media('desktop') {
+            transform: translateX(calc((100vw - vars.$wrapper-width) / -2));
         }
 
         #{$self}__slider {
