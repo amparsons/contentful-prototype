@@ -7,7 +7,7 @@
     width: 100vw;
     margin: 30px 0 60px 0;
     
-    @include vars.media('desktop') {
+    @include vars.media('large') {
         width: calc(100vw - ((100vw - vars.$wrapper-width) / 2));
         
     }
@@ -21,7 +21,7 @@
 
     &__iconLeft,
     &__iconRight {
-        @include clamp.clamp-two-breakpoints(font-size, 40px, 70px, 400px, 1024px);
+        @include clamp.clamp-two-breakpoints(font-size, 40px, 50px, 400px, 1024px);
         margin-bottom: 20px;
         cursor: pointer;
     }
@@ -32,9 +32,9 @@
 
     &--left-align {
         text-align: right;
-        transform: translateX(-2.5rem);
+        transform: translateX(-5rem);
 
-        @include vars.media('desktop') {
+        @include vars.media('large') {
             transform: translateX(calc((100vw - vars.$wrapper-width) / -2));
         }
 
