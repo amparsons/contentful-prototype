@@ -4,6 +4,10 @@
 .blogPost {
     margin: 0;
 
+    &__title {
+         @include clamp.clamp-two-breakpoints(font-size, 20px, 30px, 400px, 1024px);
+    }
+
     &__image {
         margin: vars.$margin 0;
         border-radius: 25px;
