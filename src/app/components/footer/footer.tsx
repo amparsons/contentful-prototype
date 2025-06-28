@@ -16,7 +16,7 @@ export default function Footer({logo, navigationEntries}: FooterProps) {
                     <ul className={footer.footer__menu}>
                         {navigationEntries.map((entry) => (
                         <li key={entry.sys.id} className={footer.footer__item}>
-                            <Link href={entry.slug} className={footer.footer__link}>
+                            <Link href={`/${entry.slug}`} className={footer.footer__link}>
                             {entry.title}
                             </Link>
                         </li>

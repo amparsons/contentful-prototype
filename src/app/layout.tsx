@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import localFont from 'next/font/local';
+import Header from '@/app/components/header/header';
+import Footer from '@/app/components/footer/footer';
+import { fetchFromContentful } from "@/app/libs/fetchData";
+import { GetNavigationPagesResponse } from "@/app/types";
 import 'material-design-iconic-font/dist/css/material-design-iconic-font.min.css';
 import "./globals.css";
+
+export const revalidate = 60;
 
 // inject custom font during SSR to avoid layout shift
 const gilroy = localFont({
@@ -31,15 +37,36 @@ export const metadata: Metadata = {
   }
 };
 
-export default function RootLayout({
+const GET_NAVIGATION = `
+  query {
+    pageCollection(where: { slug_not: "home" }) {
+      items {
+        sys {
+          id
+        }
+        title
+        slug
+      }
+    }
+  }
+`;
+
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
+  const navigationData = await fetchFromContentful<GetNavigationPagesResponse>(GET_NAVIGATION);
+
   return (
     <html lang="en">
       <body className={gilroy.variable}>
-        {children}
+        <Header logo="Company name" navigationEntries={navigationData.pageCollection.items ?? []}></Header>
+        <main>
+          {children}
+        </main>
+        <Footer logo="Company name" navigationEntries={navigationData.pageCollection.items ?? []}></Footer>
       </body>
     </html>
   );

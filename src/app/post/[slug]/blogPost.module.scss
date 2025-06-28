@@ -1,0 +1,15 @@
+@use '../../styles/partials/variables' as vars;
+@use '../../styles/partials/clamp' as clamp;
+
+.blogPost {
+    margin: 0;
+
+    &__image {
+        margin: vars.$margin 0;
+        border-radius: 25px;
+    }
+
+    &__body {
+        margin-bottom: vars.$margin;
+    }
+}

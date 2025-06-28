@@ -15,7 +15,7 @@ export default function Header({logo, navigationEntries}: HeaderProps) {
           <ul className={header.header__menu}>
             {navigationEntries.map((entry) => (
               <li key={entry.sys.id} className={header.header__item}>
-                <Link href={entry.slug} className={header.header__link}>
+                <Link href={`/${entry.slug}`} className={header.header__link}>
                   {entry.title}
                 </Link>
               </li>

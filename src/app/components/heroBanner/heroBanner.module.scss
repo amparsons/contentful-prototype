@@ -40,6 +40,7 @@
     }
 
     &__text {
+        max-width: 90%;
         display: inline-block; 
         color: var(--white);
         @include clamp.clamp-two-breakpoints(font-size, 18px, 25px, 400px, 1024px);
@@ -48,6 +49,7 @@
         border-radius: 4px;
 
         @include vars.media('tablet') {
+            max-width: 60%;
             padding: 8px 10px;
         }
     }
