@@ -12,7 +12,7 @@ body {
 	color: var(--white);
 	font-family: var(--font-gilroy), sans-serif;
 	line-height: 1.5;
-	scroll-behavior: smooth;;
+	scroll-behavior: smooth;
 
 	@media (prefers-color-scheme: light) {
 		color: var(--black);
@@ -21,7 +21,7 @@ body {
 
 body {
 	display: grid;
-	grid-template-columns: auto 0px;
+	grid-template-rows: auto 1fr auto;
 //   display: flex;
 //   flex-direction: column;
   min-height: 100vh;

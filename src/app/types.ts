@@ -80,6 +80,12 @@ export interface GetPageSingleResponse {
   };
 }
 
+export interface GetPostSingleResponse {
+  postCollection: {
+    items: PageItem[];
+  };
+}
+
 export interface HeroBannerProps {
   title: string;
   text: string;
