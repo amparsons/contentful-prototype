@@ -69,6 +69,10 @@ export interface PageBuilderBlock {
 export interface PageItem {
   title: string;
   slug: string;
+  coverImage?: Asset;
+  content?: {
+    json: Document;
+  };
   componentsCollection: {
     items: PageBuilderBlock[];
   };

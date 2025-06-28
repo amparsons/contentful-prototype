@@ -1,4 +1,11 @@
+export const revalidate = 60;
+
 export default function PostLayout({ children }: { children: React.ReactNode }) {
-    console.log('PostLayout rendered');
-  return <>{children}</>;
+  return <>
+      <main>
+        <div className="u-wrapper">
+          {children}
+        </div>
+      </main>
+  </>;
 }
