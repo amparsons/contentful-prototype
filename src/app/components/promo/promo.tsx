@@ -12,8 +12,6 @@ export default function Promo({ centre, title, text, backgroundImage, background
       ...(backgroundImage && { backgroundImage: `url(${backgroundImage.url})` }),
     };
 
-    console.log("Promo style:", style);
-
     return (
       <section className={`${promo.promo} ${!centre ? promo['promo--left-align'] : ''}`} style={style}>
         <div className="u-wrapper u-wrapper--narrow">
