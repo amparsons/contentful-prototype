@@ -43,5 +43,13 @@
     "storybook": "^9.0.15",
     "typescript": "^5",
     "vitest": "^3.2.4"
-  }
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "last 2 Edge versions",
+    "last 2 Safari versions",
+    "not dead",
+    "> 0.5%"
+  ]
 }
