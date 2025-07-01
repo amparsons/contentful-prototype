@@ -4,7 +4,6 @@ import Header from '@/app/components/header/header';
 import Footer from '@/app/components/footer/footer';
 import { fetchFromContentful } from "@/app/libs/fetchData";
 import { GetNavigationPagesResponse } from "@/app/types";
-import 'material-design-iconic-font/dist/css/material-design-iconic-font.min.css';
 import "./globals.css";
 
 export const revalidate = 60;
@@ -24,6 +23,18 @@ const gilroy = localFont({
     },
   ],
   variable: '--font-gilroy',
+  display: 'swap',
+});
+
+const materialIconicFont = localFont({
+  src: [
+    {
+      path: '/fonts/material-design-iconic-font.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+  ],
+  variable: '--font-material-iconic',
   display: 'swap',
 });
 
@@ -61,7 +72,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body className={gilroy.variable}>
+      <body className={`${gilroy.variable} ${materialIconicFont.variable}`}>
         <Header logo="Company name" navigationEntries={navigationData.pageCollection.items ?? []}></Header>
         <main>
           {children}

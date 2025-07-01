@@ -14,6 +14,7 @@ export default function HeroBanner({ title, text, image }: HeroBannerProps) {
                 width={1280}
                 height={717}
                 loading="eager"
+                fetchPriority="high"
                 priority
                 alt={image?.description || image?.fileName || 'Image'}
                 className={`${heroBanner.heroBanner__image} responsive-img`}
