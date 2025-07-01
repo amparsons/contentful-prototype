@@ -13,8 +13,11 @@ export default function HeroBanner({ title, text, image }: HeroBannerProps) {
                 src={image?.url || ''}
                 width={1280}
                 height={717}
+                loading="eager"
+                priority
                 alt={image?.description || image?.fileName || 'Image'}
                 className={`${heroBanner.heroBanner__image} responsive-img`}
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 80vw, 1280px"
             />
           }
         </div>
