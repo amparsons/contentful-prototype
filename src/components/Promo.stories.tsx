@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs";
 import Promo from '@/app/components/promo/promo';
 import { PromoProps } from "@/app/types";
 
 import { BLOCKS } from "@contentful/rich-text-types";
 import type { Document } from "@contentful/rich-text-types";
 
-const demoText = {
+const demoText: Document = {
   nodeType: BLOCKS.DOCUMENT,
   data: {},
   content: [
