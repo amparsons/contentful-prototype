@@ -25,7 +25,7 @@ const demoText: Document = {
 };
 
 const meta: Meta<typeof Promo> = {
-  title: "App/Components/Promo",
+  title: "Molecules/Promo",
   component: Promo,
   tags: ["autodocs"],
 };

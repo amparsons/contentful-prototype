@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/nextjs-vite';
 import "@/app/styles/fonts.scss";
+import '@/app/styles/global-variables.scss';
 import '@/app/styles/styles.scss';
 
 const preview: Preview = {
