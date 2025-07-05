@@ -1,5 +1,5 @@
 import { documentToReactComponents } from '@contentful/rich-text-react-renderer';
-import { fetchFromContentful } from '@/app/libs/fetchData';
+import { fetchFromContentful } from '@/app/libs/fetchDataContentful';
 import { GetPostSingleResponse } from '@/app/types';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';

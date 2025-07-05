@@ -2,7 +2,7 @@ import HeroBanner from '@/app/components/heroBanner/heroBanner';
 import Carousel from '@/app/components/carousel/carousel';
 import RichText from '@/app/components/richText/richText';
 import Promo from '@/app/components/promo/promo';
-import { fetchFromContentful } from "@/app/libs/fetchData";
+import { fetchFromContentful } from "@/app/libs/fetchDataContentful";
 import { GetPageSingleResponse } from "@/app/types";
 import '@/app/styles/global-variables.scss';
 import '@/app/styles/styles.scss';

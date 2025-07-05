@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import localFont from 'next/font/local';
 import Header from '@/app/components/header/header';
 import Footer from '@/app/components/footer/footer';
-import { fetchFromContentful } from "@/app/libs/fetchData";
+import { fetchFromContentful } from "@/app/libs/fetchDataContentful";
 import { GetNavigationPagesResponse } from "@/app/types";
 import "./globals.css";
 

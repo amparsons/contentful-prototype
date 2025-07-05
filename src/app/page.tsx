@@ -2,12 +2,38 @@ import HeroBanner from '@/app/components/heroBanner/heroBanner';
 import Carousel from '@/app/components/carousel/carousel';
 import RichText from '@/app/components/richText/richText';
 import Promo from '@/app/components/promo/promo';
-import { fetchFromContentful } from "@/app/libs/fetchData";
-import { GetPageSingleResponse } from "@/app/types";
+import { fetchFromContentful } from "@/app/libs/fetchDataContentful";
+import { fetchFromShopify } from "@/app/libs/fetchDataShopify";
+import { GetShopifyProducts, GetPageSingleResponse } from "@/app/types";
 import '@/app/styles/global-variables.scss';
 import '@/app/styles/styles.scss';
 
+import Link from 'next/link';
+
 export const revalidate = 60;
+
+const GET_PRODUCTS = `
+  query GetProducts {
+    products(first: 10) {
+      edges {
+        node {
+          id
+          title
+          handle
+          variants(first: 5) {
+            edges {
+              node {
+                id
+                title
+                price
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
 
 const GET_PAGE_BY_SLUG = `
   query GetPageBySlug($slug: String!) {
@@ -96,8 +122,22 @@ export default async function Page() {
   const page = pageCollection?.items?.[0] ?? null;
   const components = page?.componentsCollection?.items ?? [];
 
+  const shopifyProducts = await fetchFromShopify<GetShopifyProducts>(GET_PRODUCTS);
+  const productItems = shopifyProducts?.products?.edges.map(edge => edge.node) ?? [];
+  console.log(productItems, '✅ Mapped product items');
+
   return (
     <>
+      {productItems.map((product, index) => {
+        return (
+          <div key={product.id}>
+            <Link href={`/shop/${product.handle}`}>
+              <h2>{product.title}</h2>
+            </Link>
+          </div>
+        )
+      })}
+
       {components.map((component, index) => {
         switch (component.__typename) {
           case 'HeroBanner':

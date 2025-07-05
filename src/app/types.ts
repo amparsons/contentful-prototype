@@ -84,6 +84,31 @@ export interface GetPageSingleResponse {
   };
 }
 
+export interface GetShopifyProducts {
+  products: {
+    edges: {
+      node: {
+        id: string;
+        title: string;
+        handle: string;
+        seo: {
+          description: string | null;
+          title: string | null;
+        };
+        variants: {
+          edges: {
+            node: {
+              id: string;
+              title: string;
+              price: string;
+            };
+          }[];
+        };
+      };
+    }[];
+  };
+}
+
 export interface GetPostSingleResponse {
   postCollection: {
     items: PageItem[];
