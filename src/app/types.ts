@@ -91,16 +91,15 @@ export interface GetShopifyProducts {
         id: string;
         title: string;
         handle: string;
-        seo: {
-          description: string | null;
-          title: string | null;
-        };
         variants: {
           edges: {
             node: {
               id: string;
               title: string;
-              price: string;
+              price: {
+                amount: string;
+                currencyCode: string;
+              };
             };
           }[];
         };

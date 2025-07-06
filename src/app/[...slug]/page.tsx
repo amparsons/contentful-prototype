@@ -90,7 +90,7 @@ const GET_PAGE_BY_SLUG = `
 
 export default async function Page({ params }: { params: Promise<{ slug?: string[] }> }) {
   const { slug: slugArray } = await params;
-const slug = slugArray?.join('/') ?? 'home';
+  const slug = slugArray?.join('/') ?? 'home';
   
   const { pageCollection } = await fetchFromContentful<GetPageSingleResponse>(GET_PAGE_BY_SLUG, { slug });
   const page = pageCollection?.items?.[0] ?? null;

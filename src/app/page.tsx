@@ -25,7 +25,10 @@ const GET_PRODUCTS = `
               node {
                 id
                 title
-                price
+                price {
+                  amount
+                  currencyCode
+                }
               }
             }
           }
@@ -124,13 +127,12 @@ export default async function Page() {
 
   const shopifyProducts = await fetchFromShopify<GetShopifyProducts>(GET_PRODUCTS);
   const productItems = shopifyProducts?.products?.edges.map(edge => edge.node) ?? [];
-  console.log(productItems, '✅ Mapped product items');
 
   return (
     <>
       {productItems.map((product, index) => {
         return (
-          <div key={product.id}>
+          <div key={index}>
             <Link href={`/shop/${product.handle}`}>
               <h2>{product.title}</h2>
             </Link>
