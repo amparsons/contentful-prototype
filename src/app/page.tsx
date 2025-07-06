@@ -2,6 +2,7 @@ import HeroBanner from '@/app/components/heroBanner/heroBanner';
 import Carousel from '@/app/components/carousel/carousel';
 import RichText from '@/app/components/richText/richText';
 import Promo from '@/app/components/promo/promo';
+import ProductList from '@/app/components/productList/productList';
 import { fetchFromContentful } from "@/app/libs/fetchDataContentful";
 import { fetchFromShopify } from "@/app/libs/fetchDataShopify";
 import { GetShopifyProducts, GetPageSingleResponse } from "@/app/types";
@@ -130,15 +131,6 @@ export default async function Page() {
 
   return (
     <>
-      {productItems.map((product, index) => {
-        return (
-          <div key={index}>
-            <Link href={`/shop/${product.handle}`}>
-              <h2>{product.title}</h2>
-            </Link>
-          </div>
-        )
-      })}
 
       {components.map((component, index) => {
         switch (component.__typename) {
@@ -159,6 +151,10 @@ export default async function Page() {
           case 'Promo':
             return (
                 <Promo key={index} centre={component.centreText} title={component.title || ''} text={component.richTextEditor?.json} backgroundColour={component.backgroundColour || ''} backgroundImage={component.backgroundImage} textColour={component.textColour} />
+            );
+          case 'ProductList':
+            return (
+                <ProductList key={index} products={productItems} />
             );
         }
       })}

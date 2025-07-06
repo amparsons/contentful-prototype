@@ -2,12 +2,40 @@ import HeroBanner from '@/app/components/heroBanner/heroBanner';
 import Carousel from '@/app/components/carousel/carousel';
 import RichText from '@/app/components/richText/richText';
 import Promo from '@/app/components/promo/promo';
+import ProductList from '@/app/components/productList/productList';
+import { fetchFromShopify } from "@/app/libs/fetchDataShopify";
 import { fetchFromContentful } from "@/app/libs/fetchDataContentful";
 import { GetPageSingleResponse } from "@/app/types";
 import '@/app/styles/global-variables.scss';
 import '@/app/styles/styles.scss';
 
 export const revalidate = 60;
+
+const GET_PRODUCTS = `
+  query GetProducts {
+    products(first: 10) {
+      edges {
+        node {
+          id
+          title
+          handle
+          variants(first: 5) {
+            edges {
+              node {
+                id
+                title
+                price {
+                  amount
+                  currencyCode
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
 
 const GET_PAGE_BY_SLUG = `
   query GetPageBySlug($slug: String!) {
@@ -96,6 +124,9 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
   const page = pageCollection?.items?.[0] ?? null;
   const components = page?.componentsCollection?.items ?? [];
 
+  const shopifyProducts = await fetchFromShopify<GetShopifyProducts>(GET_PRODUCTS);
+  const productItems = shopifyProducts?.products?.edges.map(edge => edge.node) ?? [];
+
   return (
     <>
       {components.map((component, index) => {
@@ -117,6 +148,10 @@ export default async function Page({ params }: { params: Promise<{ slug?: string
             return (
                 <Promo key={index} centre={component.centreText} title={component.title || ''} text={component.richTextEditor?.json} backgroundColour={component.backgroundColour || ''} backgroundImage={component.backgroundImage} textColour={component.textColour} />
             );
+          case 'ProductList':
+              return (
+                  <ProductList key={index} products={productItems} />
+              );
         }
       })}
     </>

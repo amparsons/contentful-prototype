@@ -84,9 +84,7 @@ export interface GetPageSingleResponse {
   };
 }
 
-// types/shopifyTypes.ts
 
-// 1. Variant type
 export interface ShopifyProductVariant {
   id: string;
   title: string;
@@ -96,7 +94,6 @@ export interface ShopifyProductVariant {
   };
 }
 
-// 2. Base product type (used in both list + detail)
 export interface ShopifyProductBase {
   id: string;
   title: string;
@@ -107,8 +104,6 @@ export interface ShopifyProductBase {
     }[];
   };
 }
-
-// 3. Product list query
 export interface GetShopifyProducts {
   products: {
     edges: {
@@ -117,7 +112,6 @@ export interface GetShopifyProducts {
   };
 }
 
-// 4. Extended product with description/media
 export interface ShopifyProductWithMedia extends ShopifyProductBase {
   descriptionHtml: string;
   media: {
@@ -133,9 +127,12 @@ export interface ShopifyProductWithMedia extends ShopifyProductBase {
   };
 }
 
-// 5. Product by handle query
 export interface GetShopifyProductByHandle {
   productByHandle: ShopifyProductWithMedia;
+}
+
+export interface ProductListProps {
+  products: ShopifyProductBase[];
 }
 
 export interface GetPostSingleResponse {
@@ -147,7 +144,7 @@ export interface GetPostSingleResponse {
 export interface HeroBannerProps {
   title: string;
   text: string;
-  image: Asset;
+  image: Asset | string;
 }
 
 export interface RichTextProps {
