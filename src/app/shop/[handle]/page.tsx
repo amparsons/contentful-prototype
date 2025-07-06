@@ -1,4 +1,5 @@
 import { fetchFromShopify } from "@/app/libs/fetchDataShopify";
+import type { GetShopifyProductByHandle } from "@/app/types";
 import { notFound } from "next/navigation";
 import shopPage from "./shopPage.module.scss";
 import '@/app/styles/global-variables.scss';
@@ -41,22 +42,18 @@ const GET_PRODUCT_BY_HANDLE = `
   }
 `;
 
-export default async function Shop({ params }: { params: { handle: string } }) {
+export default async function Shop({ params }: { params: Promise<{ handle: string }> }) {
 
   const { handle } = await params;
 
-  const data = await fetchFromShopify<{
-    productByHandle: any;
-  }>(GET_PRODUCT_BY_HANDLE, {
-    handle
-  });
+  const data = await fetchFromShopify<GetShopifyProductByHandle>(
+    GET_PRODUCT_BY_HANDLE,
+    { handle }
+  );
 
   const product = data.productByHandle;
 
   if (!product) return notFound();
-
-  const mediaImage = product.media.edges.find((m: any) => m.node.image)?.node.image;
-  const variant = product.variants.edges[0]?.node;
 
   console.log(product);
   

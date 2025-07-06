@@ -84,28 +84,58 @@ export interface GetPageSingleResponse {
   };
 }
 
+// types/shopifyTypes.ts
+
+// 1. Variant type
+export interface ShopifyProductVariant {
+  id: string;
+  title: string;
+  price: {
+    amount: string;
+    currencyCode: string;
+  };
+}
+
+// 2. Base product type (used in both list + detail)
+export interface ShopifyProductBase {
+  id: string;
+  title: string;
+  handle: string;
+  variants: {
+    edges: {
+      node: ShopifyProductVariant;
+    }[];
+  };
+}
+
+// 3. Product list query
 export interface GetShopifyProducts {
   products: {
     edges: {
+      node: ShopifyProductBase;
+    }[];
+  };
+}
+
+// 4. Extended product with description/media
+export interface ShopifyProductWithMedia extends ShopifyProductBase {
+  descriptionHtml: string;
+  media: {
+    edges: {
       node: {
-        id: string;
-        title: string;
-        handle: string;
-        variants: {
-          edges: {
-            node: {
-              id: string;
-              title: string;
-              price: {
-                amount: string;
-                currencyCode: string;
-              };
-            };
-          }[];
+        __typename: string;
+        image?: {
+          url: string;
+          altText: string | null;
         };
       };
     }[];
   };
+}
+
+// 5. Product by handle query
+export interface GetShopifyProductByHandle {
+  productByHandle: ShopifyProductWithMedia;
 }
 
 export interface GetPostSingleResponse {
