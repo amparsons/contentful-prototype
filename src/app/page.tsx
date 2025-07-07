@@ -9,8 +9,6 @@ import { GetShopifyProducts, GetPageSingleResponse } from "@/app/types";
 import '@/app/styles/global-variables.scss';
 import '@/app/styles/styles.scss';
 
-import Link from 'next/link';
-
 export const revalidate = 60;
 
 const GET_PRODUCTS = `

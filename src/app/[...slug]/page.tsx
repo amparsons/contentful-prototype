@@ -5,7 +5,7 @@ import Promo from '@/app/components/promo/promo';
 import ProductList from '@/app/components/productList/productList';
 import { fetchFromShopify } from "@/app/libs/fetchDataShopify";
 import { fetchFromContentful } from "@/app/libs/fetchDataContentful";
-import { GetPageSingleResponse } from "@/app/types";
+import { GetShopifyProducts, GetPageSingleResponse } from "@/app/types";
 import '@/app/styles/global-variables.scss';
 import '@/app/styles/styles.scss';
 

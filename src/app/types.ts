@@ -144,7 +144,7 @@ export interface GetPostSingleResponse {
 export interface HeroBannerProps {
   title: string;
   text: string;
-  image: Asset | string;
+  image: Asset;
 }
 
 export interface RichTextProps {
